@@ -150,6 +150,25 @@ const POSTS = [
     surprised: "How much the day-to-day work varies between residencies. I'd assumed most placements would be similar, but the role you're given shapes what you learn far more than the company's name.",
     challenged: "I had been treating technical interviews as something I'd handle when they came. Their advice made it clear that interview preparation is a skill of its own, and that strong projects alone won't get you through.",
     next: "Choose residencies by the role, not just the company, aiming for back-end and cloud work. Start weekly technical interview practice now, and avoid the mistakes they warned about by researching every partner properly before ranking them." },
+
+  { id: "sinead-hilt", date: "2026-11-30", kind: "Industry speaker",
+    title: "Interviews are a skill you practise",
+    speaker: "Sinead, Hilt",
+    excerpt: "Sinead from Hilt on preparing for interviews: practise out loud, show your soft skills, and use the STAR method to tell your story.",
+    takeaways: [
+      "Interview performance comes from practice. Rehearse answers out loud, not just in your head.",
+      "Soft skills matter as much as technical ones: communication, teamwork and how you handle problems.",
+      "Use the STAR method (Situation, Task, Action, Result) to give clear, specific answers.",
+      "Prepare real examples in advance, so you aren't searching for one under pressure.",
+    ],
+    body: [
+      "Sinead's talk was practical from start to finish. Coming from industry, she explained what interviewers are actually listening for, and it isn't only whether you know the answer.",
+      "Her main point was that interviewing is a skill like any other, and it improves with practice. Answers that sound fine in your head often come out rambling the first time you say them, so rehearsing out loud makes a real difference.",
+      "She also introduced the STAR method: describe the Situation, the Task you had, the Action you took, and the Result. It turns a vague story into a clear, specific example, and it gives the interviewer what they need to judge you.",
+    ],
+    surprised: "How much weight employers put on soft skills. I'd expected a technical role to be judged mostly on technical ability, but she made it clear that how you communicate and work with others can decide between two equally skilled candidates.",
+    challenged: "I'd assumed good projects would speak for themselves. Sinead showed that they only count if you can explain them well. An impressive project described vaguely lands worse than a simple one explained clearly with STAR.",
+    next: "Before residency interviews, write STAR examples from my own experience (council chairperson, Code Quest, the System Fetch team project and the Reddit hackathon), practise them out loud, and do at least two mock interviews." },
 ];
 
 /* =========================================================
