@@ -22,6 +22,12 @@ const PROJECTS = [
     links: [
       { label: "Source ↗", url: "https://github.com/JamieRuane/middLE" },
     ] },
+  { id: "studypool", title: "StudyPool", type: "web", label: "Team hackathon · award winner",
+    blurb: "Shared notes and catch-up help for ISE students. Won Best UX and design.",
+    tags: ["Team project", "UX design", "Hackathon"],
+    thumb: "linear-gradient(135deg,#2b2540,#7b61c9,#e9e4f7)",
+    body: "Built in a day with my team at the Tines × ISE Innovation Challenge. StudyPool brings students' notes and study material into one collaborative space, and its catch-up flow helps anyone who missed a lecture or needs extra help get back on track quickly. It won Best UX and design, judged by Tines engineers and ISE staff, \"for the thing everyone in the room wanted to try\".",
+    learned: "How much a clear, shared design direction speeds up a team under time pressure. We agreed what the experience should feel like first, then built towards it, and that focus on the user is what the judges noticed." },
   { id: "taster", title: "Taster", type: "web", label: "Web app", logo: "logos/taster.png",
     blurb: "Try an Irish college course before you put it on your CAO.",
     tags: ["JavaScript", "HTML", "CSS"],
