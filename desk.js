@@ -134,8 +134,8 @@
     root.classList.add("folder-page");
     root.innerHTML = `
       <figure class="folder-photo">
-        <img src="${IMG}guitar.jpg" alt="Me playing guitar" />
-        <figcaption><h3>Music</h3><p>Playing guitar.</p></figcaption>
+        <img src="${IMG}guitar.jpg" alt="Looking down at my blue electric guitar while I play, with my dog sitting in front of me" />
+        <figcaption><h3>Music</h3><p>Playing my electric guitar, with the dog as my audience.</p></figcaption>
       </figure>`;
     const img = $("img", root);
     img.addEventListener("error", () => {
