@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <!-- ?v= forces browsers to fetch fresh files. Bump it (both here and on script.js below) whenever you change style.css or script.js. -->
   <link rel="stylesheet" href="style.css?v=16" />
-  <link rel="stylesheet" href="desk.css?v=17" />
+  <link rel="stylesheet" href="desk.css?v=19" />
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
@@ -46,7 +46,7 @@
       <button class="kbd-btn" id="open-palette" data-magnetic aria-label="Open command palette">
         <kbd>Ctrl</kbd><kbd>K</kbd>
       </button>
-      <button class="icon-btn desk-toggle" data-desk-open data-magnetic aria-label="Desk mode: see this site on a 3D laptop" title="Desk mode">
+      <button class="icon-btn desk-toggle" data-desk-open data-magnetic aria-label="My interests, on a 3D laptop" title="My interests (3D laptop)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg>
       </button>
       <button class="icon-btn" id="theme-toggle" data-magnetic aria-label="Toggle colour theme">◐</button>
@@ -688,7 +688,7 @@
         </article>
         <article class="lab-tile reveal">
           <h3>Desk mode</h3>
-          <p>Open this portfolio on a 3D laptop and click around its desktop.</p>
+          <p>Open my laptop and look through my travel, music and chess folders.</p>
           <button class="btn small" data-desk-open>Open</button>
         </article>
       </div>
@@ -741,8 +741,8 @@
     </form>
   </dialog>
 
-  <!-- Desk mode: the portfolio on a 3D laptop (desk.css / desk.js) -->
-  <dialog class="desk" id="desk" aria-label="Desk mode: this portfolio on a 3D laptop">
+  <!-- Desk mode: my interests on a 3D laptop (desk.css / desk.js) -->
+  <dialog class="desk" id="desk" aria-label="Desk mode: my interests on a 3D laptop">
     <div class="desk-stage">
       <div class="laptop">
         <div class="lid">
@@ -750,7 +750,7 @@
             <span class="cam" aria-hidden="true"></span>
             <div class="screen">
               <div class="desktop">
-                <ul class="desk-icons" aria-label="Sections"></ul>
+                <ul class="desk-icons" aria-label="Folders"></ul>
                 <div class="desk-taskbar">
                   <span class="task-start">JR_</span>
                   <span class="task-app"></span>
@@ -769,22 +769,21 @@
         </div>
       </div>
     </div>
-    <!-- Section windows sit over the zoomed-in screen (outside the 3D model, so links click normally) -->
-    <div class="desk-window" role="region" aria-label="Section window" hidden>
+    <!-- Folder windows sit over the zoomed-in screen (outside the 3D model, so links click normally) -->
+    <div class="desk-window" role="region" aria-label="Folder window" hidden>
       <div class="win-bar">
         <span class="win-title"></span>
-        <button class="win-btn" data-win-site>Open in site ↗</button>
         <button class="win-btn" data-win-close aria-label="Close window">✕</button>
       </div>
       <div class="win-body"><div class="win-content"></div></div>
     </div>
-    <p class="desk-hint mono">Click an icon to open a section · Esc to go back</p>
+    <p class="desk-hint mono">Open a folder · Esc to go back</p>
     <button class="icon-btn desk-exit" data-desk-exit aria-label="Exit desk mode">✕</button>
   </dialog>
 
   <div class="toast mono" id="toast" role="status"></div>
 
   <script src="script.js?v=16"></script>
-  <script src="desk.js?v=17"></script>
+  <script src="desk.js?v=20"></script>
 </body>
 </html>
