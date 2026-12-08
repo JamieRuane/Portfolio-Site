@@ -619,7 +619,7 @@ $("#open-palette").addEventListener("click", openPalette);
    ========================================================= */
 const term = $("#terminal"), tOut = $("#term-out"), tIn = $("#term-input");
 const TERM = {
-  help: () => "commands: <span class='acc'>whoami, projects, open &lt;id&gt;, talks, read &lt;id&gt;, skills, contact, cv, theme, accent, clear, exit</span>",
+  help: () => "commands: <span class='acc'>whoami, projects, open &lt;id&gt;, talks, read &lt;id&gt;, skills, contact, cv, desk, theme, accent, clear, exit</span>",
   whoami: () => "Jamie Ruane — student developer at the University of Limerick.\nI build games, learning platforms and tools developers actually use.",
   projects: () => PROJECTS.map(p => `  <span class='acc'>${p.id.padEnd(10)}</span>${p.title} — ${p.blurb}`).join("\n"),
   talks: () => POSTS.map(p => `  <span class='acc'>${p.id.padEnd(22)}</span>${p.title}`).join("\n"),
