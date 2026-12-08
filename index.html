@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <!-- ?v= forces browsers to fetch fresh files. Bump it (both here and on script.js below) whenever you change style.css or script.js. -->
   <link rel="stylesheet" href="style.css?v=16" />
-  <link rel="stylesheet" href="desk.css?v=16" />
+  <link rel="stylesheet" href="desk.css?v=17" />
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
@@ -751,15 +751,6 @@
             <div class="screen">
               <div class="desktop">
                 <ul class="desk-icons" aria-label="Sections"></ul>
-                <div class="desk-brand mono" aria-hidden="true">JR_<small>jamieruane.ie</small></div>
-                <div class="desk-window" role="region" aria-label="Section window" hidden>
-                  <div class="win-bar">
-                    <span class="win-title"></span>
-                    <button class="win-btn" data-win-site>Open in site ↗</button>
-                    <button class="win-btn" data-win-close aria-label="Close window">✕</button>
-                  </div>
-                  <div class="win-body"><div class="win-content"></div></div>
-                </div>
                 <div class="desk-taskbar">
                   <span class="task-start">JR_</span>
                   <span class="task-app"></span>
@@ -778,6 +769,15 @@
         </div>
       </div>
     </div>
+    <!-- Section windows sit over the zoomed-in screen (outside the 3D model, so links click normally) -->
+    <div class="desk-window" role="region" aria-label="Section window" hidden>
+      <div class="win-bar">
+        <span class="win-title"></span>
+        <button class="win-btn" data-win-site>Open in site ↗</button>
+        <button class="win-btn" data-win-close aria-label="Close window">✕</button>
+      </div>
+      <div class="win-body"><div class="win-content"></div></div>
+    </div>
     <p class="desk-hint mono">Click an icon to open a section · Esc to go back</p>
     <button class="icon-btn desk-exit" data-desk-exit aria-label="Exit desk mode">✕</button>
   </dialog>
@@ -785,6 +785,6 @@
   <div class="toast mono" id="toast" role="status"></div>
 
   <script src="script.js?v=16"></script>
-  <script src="desk.js?v=16"></script>
+  <script src="desk.js?v=17"></script>
 </body>
 </html>

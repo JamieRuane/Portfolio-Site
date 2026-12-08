@@ -11,6 +11,8 @@
   if (!desk) return;
 
   const LAPTOP_W = 720, LAPTOP_H = 460;
+  // Where the screen sits inside the lid (lid padding + bezel), and the window's gap inside the screen
+  const SCREEN = { left: 15, top: 23, right: 15, bottom: 15 }, GAP = 8, TASKBAR = 30;
   const ICONS = {
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
     star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
@@ -22,7 +24,6 @@
     file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     term: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
-    car: '<path d="M4 16h16l-1.6-5.2A2 2 0 0 0 16.5 9.4h-9a2 2 0 0 0-1.9 1.4z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
   };
   const APPS = [
     { label: "About me",   icon: "user",  section: "about" },
@@ -35,7 +36,6 @@
     { label: "Contact",    icon: "mail",  section: "contact" },
     { label: "CV.pdf",     icon: "file",  run: () => CV_FILE && window.open(CV_FILE, "_blank", "noopener") },
     { label: "Terminal",   icon: "term",  run: () => openTerminal() },
-    { label: "Drift City", icon: "car",   run: () => openProject("drift") },
   ];
 
   const laptop = $(".laptop", desk), win = $(".desk-window", desk);
@@ -58,7 +58,15 @@
     if (current) {
       zoom = Math.min(vw * 0.98 / LAPTOP_W, vh * 0.98 / LAPTOP_H);
       laptop.style.transform = `scale(${zoom})`;
-      winContent.style.zoom = 1 / zoom;
+      // The laptop scales about its centre (the middle of the viewport), so the
+      // zoomed-in screen's position can be worked out without measuring.
+      const left = vw / 2 + zoom * (-LAPTOP_W / 2 + SCREEN.left + GAP);
+      const top = vh / 2 + zoom * (-LAPTOP_H / 2 + SCREEN.top + GAP);
+      Object.assign(win.style, {
+        left: `${left}px`, top: `${top}px`,
+        width: `${zoom * (LAPTOP_W - SCREEN.left - SCREEN.right - 2 * GAP)}px`,
+        height: `${zoom * (LAPTOP_H - SCREEN.top - SCREEN.bottom - 2 * GAP - TASKBAR)}px`,
+      });
     } else {
       const s = Math.min(vw * 0.7 / LAPTOP_W, vh * 0.48 / LAPTOP_H, 1.3);
       laptop.style.transform =
