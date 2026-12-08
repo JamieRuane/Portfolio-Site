@@ -1,5 +1,5 @@
 /* =========================================================
-   DESK MODE — the portfolio on a 3D laptop (pure CSS 3D)
+   DESK MODE — my interests on a 3D laptop (pure CSS 3D)
    The laptop is built from flat planes: a lid that hinges on
    the back edge of a base lying flat on the desk.
    ========================================================= */
@@ -109,10 +109,10 @@ dialog.desk[open] { display: block; }
   font: 10px/1.2 var(--mono); text-align: center; cursor: pointer;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
 }
-.desk-icon svg {
-  width: 26px; height: 26px; color: var(--accent); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .8));
-  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
-}
+.desk-icon { font-size: 11px; }
+.desk-icon svg { width: 42px; height: 35px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .6)); }
+.desk-icon .f-back { fill: color-mix(in srgb, var(--accent) 62%, #000); }
+.desk-icon .f-front { fill: var(--accent); }
 .desk-icon:hover, .desk-icon:focus-visible {
   outline: none; background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .16);
 }
@@ -155,8 +155,81 @@ dialog.desk[open] { display: block; }
 }
 .win-btn:hover, .win-btn:focus-visible { outline: none; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .win-body { flex: 1; overflow: auto; overscroll-behavior: contain; }
-.win-content > section { padding: 48px 56px 64px !important; min-height: 0 !important; border: 0; }
-.win-content .section-head { margin-top: 0; }
+.win-content { height: 100%; }
+
+/* ---- Music and Chess: one photo and a caption ---- */
+.folder-page { box-sizing: border-box; padding: 28px 40px; overflow: auto; }
+.folder-photo { height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; gap: 36px; }
+.folder-photo img, .photo-missing {
+  min-width: 0; max-width: 58%; max-height: 100%; object-fit: contain;
+  border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+}
+.photo-missing {
+  height: 70%; aspect-ratio: 3 / 4; display: grid; place-items: center; box-shadow: none;
+  border: 1px dashed var(--line); color: var(--muted); font-size: 12px;
+}
+.folder-photo figcaption { max-width: 320px; }
+.folder-photo h3 { margin: 0 0 10px; font-size: 24px; }
+.folder-photo p { margin: 0 0 8px; color: var(--muted); line-height: 1.5; }
+.folder-photo strong { color: var(--fg); }
+.muted-note { font-size: 11px; opacity: .8; }
+
+/* ---- Travel: world map with photo pins ---- */
+.travel .map {
+  position: relative; height: 100%; overflow: hidden; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+}
+.travel .map.dragging { cursor: grabbing; }
+.map-land, .map-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-land svg { display: block; width: 100%; height: 100%; }
+.map-land path {
+  fill: color-mix(in srgb, var(--fg) 24%, var(--bg)); stroke: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  stroke-linejoin: round; vector-effect: non-scaling-stroke;
+}
+.map-error { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+.map-lines { pointer-events: none; overflow: visible; }
+.map-lines line { stroke: var(--accent); stroke-width: 1.5; }
+.map-lines circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+
+.pin {
+  position: absolute; left: 0; top: 0; padding: 0; cursor: pointer;
+  border: 2px solid #fff; border-radius: 50%;
+  background: #333 center / cover no-repeat;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .4);
+  transition: scale .2s var(--ease), border-color .2s;
+}
+.pin:hover, .pin:focus-visible, .pin.active { scale: 1.18; z-index: 2; border-color: var(--accent); outline: none; }
+
+.map-pop {
+  position: absolute; left: 0; top: 0; z-index: 5; margin: 0; padding: 6px; box-sizing: border-box;
+  border-radius: 10px; background: var(--bg); box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+  pointer-events: none; animation: pop-in .18s var(--ease);
+}
+@keyframes pop-in { from { opacity: 0; scale: .92; } }
+.map-pop img { display: block; width: 100%; object-fit: cover; border-radius: 6px; }
+.map-pop figcaption { height: 34px; padding: 4px 2px 0; font-size: 12px; line-height: 1.3; }
+.map-pop figcaption span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 11px; }
+
+.map-tools { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; gap: 4px; }
+.map-tools .win-btn { background: var(--bg); padding: 3px 10px; }
+.map-hint {
+  position: absolute; left: 10px; bottom: 8px; z-index: 4; margin: 0; padding: 2px 8px; border-radius: 5px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--muted); font-size: 11px; pointer-events: none;
+}
+
+.map-full { position: absolute; inset: 0; z-index: 10; background: rgba(0, 0, 0, .88); cursor: default; }
+.map-full[hidden] { display: none; }
+.map-full figure {
+  position: absolute; inset: 16px 64px; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+}
+.map-full img { min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+.map-full figcaption { color: #fff; font-size: 13px; }
+.map-full .win-btn { position: absolute; color: #fff; border-color: rgba(255, 255, 255, .3); background: rgba(0, 0, 0, .4); }
+.full-prev { left: 14px; top: 50%; }
+.full-next { right: 14px; top: 50%; }
+.full-close { right: 14px; top: 14px; }
 
 .desk-hint {
   position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center;
@@ -167,5 +240,6 @@ dialog.desk[open] { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   .laptop, .lid, .desktop { transition-duration: 0s; transition-delay: 0s; }
-  .desk-window { animation: none; }
+  .desk-window, .map-pop { animation: none; }
+  .pin { transition: none; }
 }
