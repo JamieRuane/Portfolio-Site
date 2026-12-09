@@ -498,7 +498,7 @@
     }
     btn.addEventListener("click", seen);
     $$("[data-desk-open]").forEach(b => b.addEventListener("click", seen));
-    setTimeout(show, 9000);
+    setTimeout(show, 4000);
   })();
 
   /* Ways in: top-bar button, The Lab tile, command palette, terminal */
