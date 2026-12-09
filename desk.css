@@ -132,6 +132,48 @@ dialog.desk[open] { display: block; }
   background: none; color: inherit; font: inherit; cursor: pointer;
 }
 .task-btn:hover, .task-btn:focus-visible { outline: none; background: var(--accent); color: var(--accent-ink); }
+.task-power { display: inline-flex; align-items: center; gap: 5px; }
+.task-power svg, .desk-exit svg, .power-key svg {
+  width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round;
+}
+.desk-exit svg { width: 16px; height: 16px; display: block; }
+
+/* Power key (top-right of the keyboard) and the LED on the front edge */
+.keyboard .power-key {
+  pointer-events: auto; cursor: pointer; padding: 0; border: 0; border-radius: 4px;
+  display: grid; place-items: center; color: #8b95a7; background: #151a22;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .04);
+  transition: color .2s, box-shadow .2s;
+}
+.keyboard .power-key:hover { color: var(--accent); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .45), 0 0 0 1px var(--accent), 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent); }
+.keyboard .power-key:active { translate: 0 1px; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .45); }
+.power-led {
+  position: absolute; top: 4px; right: 16%; width: 6px; height: 3px; border-radius: 2px;
+  background: #1a1f27; transition: background .3s, box-shadow .3s;
+}
+.desk.on .power-led { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+
+/* ---- shutting down ---- */
+.desk.shutting .desktop { animation: screen-off .5s cubic-bezier(.6, 0, .4, 1) forwards; }
+@keyframes screen-off {
+  0%   { opacity: 1; transform: none; filter: brightness(1); }
+  45%  { opacity: 1; transform: scale(1, .004); filter: brightness(4); }
+  80%  { opacity: 1; transform: scale(.02, .004); filter: brightness(6); }
+  100% { opacity: 0; transform: scale(0, .004); }
+}
+.desk.closing .lid { transition: transform .7s cubic-bezier(.55, 0, .9, .45); }   /* speeds up as it falls */
+.desk.closing .desk-stage { animation: desk-thud .42s .66s cubic-bezier(.3, .7, .4, 1); }
+@keyframes desk-thud {
+  0%   { translate: 0 0; }
+  25%  { translate: 0 6px; }
+  55%  { translate: 0 -2px; }
+  100% { translate: 0 0; }
+}
+.desk.closing .power-led { animation: led-off .9s .4s forwards; }
+@keyframes led-off { 0%, 40% { opacity: 1; } 20%, 60% { opacity: .2; } 100% { opacity: 1; background: #1a1f27; box-shadow: none; } }
+.desk.closing { animation: desk-fade .4s 1.05s ease-in forwards; }
+@keyframes desk-fade { to { opacity: 0; } }
+.desk.shutting .desk-hint, .desk.shutting .desk-exit { opacity: 0; pointer-events: none; transition: opacity .3s; }
 
 /* ---- a window: a copy of one of the site's sections ---- */
 .desk-window {

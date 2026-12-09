@@ -20,6 +20,7 @@
     { id: "heidelberg",   name: "Heidelberg",   country: "Germany",     lat: 49.41, lon: 8.69,  ratio: 1.33, note: "The castle above the Neckar" },
     { id: "berlin",       name: "Berlin",       country: "Germany",     lat: 52.52, lon: 13.40, ratio: 0.75, note: "Up on the cathedral dome, looking at the TV tower" },
     { id: "frankfurt",    name: "Frankfurt",    country: "Germany",     lat: 50.11, lon: 8.68,  ratio: 1.33, note: "The skyline from the Main at night" },
+    { id: "salzburg",     name: "Salzburg",     country: "Austria",     lat: 47.80, lon: 13.04, ratio: 1.77, note: "The Salzach through the city, with the mountains behind" },
     { id: "rotterdam",    name: "Rotterdam",    country: "Netherlands", lat: 51.92, lon: 4.48,  ratio: 0.75, note: "An autumn walk through the city" },
     { id: "cologne",      name: "Cologne",      country: "Germany",     lat: 50.94, lon: 6.96,  ratio: 0.75, note: "Cologne Cathedral" },
     { id: "kolkata",      name: "Kolkata",      country: "India",       lat: 22.57, lon: 88.36, ratio: 1.33, note: "Holi with the Hope Foundation, March 2024" },
@@ -42,13 +43,19 @@
   const taskApp = $(".task-app", desk);
   let current = null, zoom = 1, tiltX = 0, tiltY = 0;
   let onBack = null, onResize = null;     // set by the open folder
+  let shutting = false;
+  const POWER_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>`;
 
   /* Build the icons and the keyboard once */
   $(".desk-icons", desk).innerHTML = FOLDERS.map((f, i) => `
     <li><button class="desk-icon" data-app="${i}">${FOLDER_SVG}${f.label}</button></li>`).join("");
   const ROWS = [Array(15).fill(2), [...Array(13).fill(2), 4], [3, ...Array(12).fill(2), 3],
                 [4, ...Array(11).fill(2), 4], [5, ...Array(10).fill(2), 5], [3, 2, 3, 12, 3, 2, 2, 3]];
-  $(".keyboard", desk).innerHTML = ROWS.flat().map(w => `<span style="grid-column:span ${w}"></span>`).join("");
+  const keys = ROWS.flat();
+  // The top-right key is the power button, like on the real laptop
+  $(".keyboard", desk).innerHTML = keys.map((w, i) => i === ROWS[0].length - 1
+    ? `<button class="power-key" style="grid-column:span ${w}" tabindex="-1" data-desk-exit title="Shut down">${POWER_SVG}</button>`
+    : `<span style="grid-column:span ${w}"></span>`).join("");
 
   /* Size and angle the laptop for the window, zoomed into the screen or not */
   function layout() {
@@ -87,9 +94,28 @@
   function closeDesk() { if (desk.open) desk.close(); }
   desk.addEventListener("close", () => {
     closeApp(false);
-    desk.classList.remove("on");
+    desk.classList.remove("on", "shutting", "closing");
+    shutting = false;
     document.documentElement.style.overflow = "";
   });
+
+  /* Shut down: zoom out of any window, the screen switches off,
+     the lid swings shut with a little thud, then the room fades. */
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function shutDown() {
+    if (!desk.open || shutting) return;
+    if (reduceMotion) return closeDesk();
+    shutting = true;
+    if (current) { closeApp(false); await wait(650); }
+    desk.classList.add("shutting");                 // screen collapses to a line, then a dot
+    await wait(520);
+    desk.classList.add("closing");
+    desk.classList.remove("on");                    // lid falls shut
+    await wait(1450);
+    closeDesk();
+    shutting = false;
+    desk.classList.remove("shutting", "closing");
+  }
 
   function openApp(folder) {
     onBack = onResize = null;
@@ -117,15 +143,17 @@
 
   /* Icons, taskbar and window buttons */
   desk.addEventListener("click", e => {
+    if (shutting) return;
     const icon = e.target.closest(".desk-icon");
     if (icon) return openApp(FOLDERS[+icon.dataset.app]);
-    if (e.target.closest("[data-desk-exit]")) return closeDesk();
+    if (e.target.closest("[data-desk-exit]")) return shutDown();
     if (e.target.closest("[data-win-close]")) return closeApp();
   });
-  // Esc steps back: photo → window → desktop → normal site
+  // Esc steps back: photo → window → desktop → shut down
   desk.addEventListener("cancel", e => {
-    if (!current) return;
     e.preventDefault();
+    if (shutting) return;
+    if (!current) return shutDown();
     if (!onBack?.()) closeApp();
   });
 
@@ -229,6 +257,7 @@
     const screen = a => ({ x: (a.x - cx) * k + W / 2, y: (a.y - cy) * k + H / 2 });
 
     function draw() {
+      if (!W || !H || !root.isConnected) return;    // window closed or not laid out yet
       clamp();
       if (svg) {
         const w = W / k, h = H / k;
