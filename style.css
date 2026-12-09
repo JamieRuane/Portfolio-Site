@@ -247,15 +247,8 @@ section {
 .code .k { color: var(--accent-text); }
 .code .s { color: #7ad7ff; }
 :root[data-theme="light"] .code .s { color: #0a6fa0; }
-.timeline { list-style: none; padding: 0; margin: 0; grid-column: 1 / -1; display: grid; gap: 0; }
-.timeline li {
-  display: flex; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line);
-  transition: padding-left .3s var(--ease), color .3s;
-}
-.timeline li:hover { padding-left: 16px; color: var(--accent-text); }
-.timeline .mono { color: var(--muted); min-width: 60px; }
 
-/* About: photo, quick links, career interests */
+/* About: photo, quick links */
 .portrait {
   margin: 0; position: relative; aspect-ratio: 4 / 5; max-width: 420px; width: 100%;
   border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
@@ -267,14 +260,6 @@ section {
 .portrait.missing img { display: none; }
 .portrait.missing .portrait-fallback { display: grid; }
 .about-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-.interests { grid-column: 1 / -1; }
-.interests h3 { color: var(--muted); margin: 0 0 12px; font-weight: 400; }
-.interest-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.interest-list li {
-  padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 16px;
-  transition: background .25s, color .25s, border-color .25s;
-}
-.interest-list li:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
 /* =========================================================
    WHAT I LEARNED FROM OTHERS — blog post cards
@@ -609,7 +594,6 @@ section[tabindex="-1"]:focus { outline: none; }
 .values-intro { margin: -6px 0 20px; max-width: 760px; }
 .value-card { gap: 6px; }
 .value-def { margin: 0 0 4px; font-style: italic; color: var(--muted); font-size: 16px; }
-.values-evidence { margin-top: 24px; max-width: 820px; }
 
 /* =========================================================
    Development plan, reading list, declarations
