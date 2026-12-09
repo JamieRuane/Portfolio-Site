@@ -6,6 +6,34 @@
 .desk-toggle svg { width: 18px; height: 18px; display: block; }
 @media (max-width: 759px) { .desk-toggle { display: none; } }
 
+/* First-visit nudge towards the laptop button */
+.desk-toggle.hinting { animation: nudge-ring 2.4s ease-out 3; }
+@keyframes nudge-ring {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  70%  { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.desk-nudge {
+  position: fixed; z-index: 60; display: flex; align-items: center; gap: 2px;
+  padding: 4px 4px 4px 12px; border-radius: 999px; font-size: 12px;
+  background: var(--fg); color: var(--bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  animation: nudge-in .45s var(--ease) both;
+}
+.desk-nudge::before {                     /* little arrow up to the button */
+  content: ""; position: absolute; top: -5px; right: 20px; width: 10px; height: 10px;
+  background: inherit; transform: rotate(45deg); border-radius: 2px;
+}
+.desk-nudge.out { animation: nudge-out .3s ease-in forwards; }
+.desk-nudge button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.nudge-open { padding: 2px 4px; }
+.nudge-open:hover, .nudge-open:focus-visible { text-decoration: underline; outline: none; }
+.nudge-close { width: 22px; height: 22px; border-radius: 50%; opacity: .6; }
+.nudge-close:hover, .nudge-close:focus-visible { opacity: 1; background: color-mix(in srgb, var(--bg) 18%, transparent); outline: none; }
+@keyframes nudge-in { from { opacity: 0; translate: 0 -6px; } }
+@keyframes nudge-out { to { opacity: 0; translate: 0 -6px; } }
+@media (max-width: 759px) { .desk-nudge { display: none; } }
+
 dialog.desk {
   position: fixed; inset: 0; width: 100vw; height: 100dvh;
   max-width: none; max-height: none; margin: 0; padding: 0;
@@ -282,6 +310,6 @@ dialog.desk[open] { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   .laptop, .lid, .desktop { transition-duration: 0s; transition-delay: 0s; }
-  .desk-window, .map-pop { animation: none; }
+  .desk-window, .map-pop, .desk-toggle.hinting, .desk-nudge { animation: none; }
   .pin { transition: none; }
 }

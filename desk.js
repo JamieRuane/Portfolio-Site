@@ -83,6 +83,7 @@
   function openDesk() {
     if (matchMedia("(max-width: 759px)").matches) { toast("desk mode needs a bigger screen"); return; }
     if (desk.open) return;
+    store.set("deskHintSeen", "1");
     closeApp(false);
     document.documentElement.style.overflow = "hidden";
     desk.showModal();
@@ -452,6 +453,52 @@
   (function tick() {
     $(".task-clock", desk).textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     setTimeout(tick, 15000);
+  })();
+
+  /* A one-off, gentle nudge towards the laptop button for first-time visitors */
+  (function hint() {
+    const btn = $(".desk-toggle");
+    const KEY = "deskHintSeen";
+    if (!btn || store.get(KEY)) return;
+    let tip = null, hideTimer = 0;
+    const seen = () => { store.set(KEY, "1"); dismiss(); };
+    function place() {
+      if (!tip) return;
+      const r = btn.getBoundingClientRect();
+      tip.style.top = `${r.bottom + 12}px`;
+      tip.style.right = `${document.documentElement.clientWidth - r.right - 6}px`;
+    }
+    function dismiss() {
+      clearTimeout(hideTimer);
+      btn.classList.remove("hinting");
+      if (!tip) return;
+      const t = tip; tip = null;
+      t.classList.add("out");
+      setTimeout(() => t.remove(), 300);
+      removeEventListener("resize", place);
+    }
+    function show() {
+      // Only on screens big enough for desk mode, and not over an open dialog
+      if (store.get(KEY) || desk.open || document.querySelector("dialog[open]") ||
+          getComputedStyle(btn).display === "none") return;
+      tip = document.createElement("div");
+      tip.className = "desk-nudge mono";
+      tip.setAttribute("role", "status");
+      tip.innerHTML = `<button class="nudge-open">psst, there's a laptop in here <span aria-hidden="true">↑</span></button>
+        <button class="nudge-close" aria-label="Dismiss hint">✕</button>`;
+      document.body.append(tip);
+      place();
+      addEventListener("resize", place);
+      btn.classList.add("hinting");
+      tip.addEventListener("click", e => {
+        if (e.target.closest(".nudge-open")) openDesk();
+        seen();
+      });
+      hideTimer = setTimeout(dismiss, 12000);       // fades away on its own; may come back next visit
+    }
+    btn.addEventListener("click", seen);
+    $$("[data-desk-open]").forEach(b => b.addEventListener("click", seen));
+    setTimeout(show, 9000);
   })();
 
   /* Ways in: top-bar button, The Lab tile, command palette, terminal */
