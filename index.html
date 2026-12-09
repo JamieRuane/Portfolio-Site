@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <!-- ?v= forces browsers to fetch fresh files. Bump it (both here and on script.js below) whenever you change style.css or script.js. -->
   <link rel="stylesheet" href="style.css?v=17" />
-  <link rel="stylesheet" href="desk.css?v=19" />
+  <link rel="stylesheet" href="desk.css?v=20" />
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to content</a>
@@ -735,7 +735,7 @@
                   <span class="task-start">JR_</span>
                   <span class="task-app"></span>
                   <span class="task-clock"></span>
-                  <button class="task-btn" data-desk-exit>Exit desk mode</button>
+                  <button class="task-btn task-power" data-desk-exit aria-label="Shut down and exit desk mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>Shut down</button>
                 </div>
               </div>
             </div>
@@ -745,7 +745,7 @@
           <div class="base-shadow"></div>
           <div class="keyboard"></div>
           <div class="trackpad"></div>
-          <div class="base-front"></div>
+          <div class="base-front"><span class="power-led"></span></div>
         </div>
       </div>
     </div>
@@ -758,12 +758,12 @@
       <div class="win-body"><div class="win-content"></div></div>
     </div>
     <p class="desk-hint mono">Open a folder · Esc to go back</p>
-    <button class="icon-btn desk-exit" data-desk-exit aria-label="Exit desk mode">✕</button>
+    <button class="icon-btn desk-exit" data-desk-exit aria-label="Shut down and exit desk mode" title="Shut down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button>
   </dialog>
 
   <div class="toast mono" id="toast" role="status"></div>
 
   <script src="script.js?v=16"></script>
-  <script src="desk.js?v=20"></script>
+  <script src="desk.js?v=23"></script>
 </body>
 </html>
