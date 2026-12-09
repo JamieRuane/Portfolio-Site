@@ -553,6 +553,14 @@ section[tabindex="-1"]:focus { outline: none; }
   padding: 4px 10px; border-radius: 6px; font-size: 11px;
   background: rgba(0, 0, 0, .6); color: #fff; backdrop-filter: blur(4px);
 }
+/* A screenshot shown whole, inside the card, rather than as a cropped cover photo */
+.activity > .evidence.screenshot { margin: 4px 24px 0; }
+.evidence.screenshot img {
+  aspect-ratio: auto; object-fit: contain; background: #fff;
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.activity:hover .evidence.screenshot img { transform: none; }
+.evidence.screenshot figcaption { position: static; margin-top: 8px; padding: 0; background: none; color: var(--muted); backdrop-filter: none; }
 .activity-lead { margin-top: 0; margin-bottom: 4px; font-size: 18px; }
 .activity-lead strong { color: var(--accent-text); font-weight: 600; }
 .activity-points { margin: 0; display: grid; gap: 4px; }
