@@ -58,6 +58,9 @@ const POSTS = [
     title: "Careers rarely go in a straight line",
     speaker: "Eoin O'Brien, lecturer and former student",
     excerpt: "Hearing from someone who once sat where I'm sitting made the road ahead feel a lot more open, and a lot less fixed.",
+    photos: [
+      { src: "evidence/eoin-obrien-talk.webp", alt: "Eoin O'Brien presenting beside a slide reading Problems, Pivots, Profits: 10 Years of Starting Things, to a room of students", caption: "Problems, Pivots, Profits: 10 Years of Starting Things" },
+    ],
     takeaways: [
       "There are more future possibilities than the obvious job titles suggest.",
       "Hidden networks matter: many opportunities come through people, not job ads.",
@@ -95,6 +98,9 @@ const POSTS = [
     title: "Building a career around what you care about",
     speaker: "Birgit Penzenstadler, guest speaker",
     excerpt: "A talk about sustainability, following your passion, and how a varied career can be a strength.",
+    photos: [
+      { src: "evidence/birgit-penzenstadler-talk.webp", alt: "Birgit Penzenstadler speaking in front of a slide titled Africa: Nigeria and South Africa, showing photos from her work there", caption: "Birgit on her work in Nigeria and South Africa" },
+    ],
     takeaways: [
       "Sustainability is something software people can and should think about.",
       "Doing what you're passionate about makes the work more meaningful and easier to keep going with.",
@@ -137,6 +143,7 @@ const POSTS = [
     speaker: "Dawid, Mark and Yasmin, ISE students",
     excerpt: "Three students who have been through residency talked honestly about the skills it takes, the interviews, and the mistakes to avoid.",
     photos: [
+      { src: "evidence/ise-insights-talk.webp", alt: "Three students presenting ISE Insights slides on two screens to a full classroom of ISE students", caption: "ISE Insights: Dawid, Mark and Yasmin presenting" },
       { src: "evidence/residency-talk-notes.jpg", alt: "Handwritten notes listing required skills, preparing for technical interviews, front-end and back-end roles, the actual work on residency, mistakes not to make, and making the correct decision", caption: "My notes from the talk" },
     ],
     takeaways: [
@@ -172,6 +179,28 @@ const POSTS = [
     surprised: "How much weight employers put on soft skills. I'd expected a technical role to be judged mostly on technical ability, but she made it clear that how you communicate and work with others can decide between two equally skilled candidates.",
     challenged: "I'd assumed good projects would speak for themselves. Sinead showed that they only count if you can explain them well. An impressive project described vaguely lands worse than a simple one explained clearly with STAR.",
     next: "Before residency interviews, write STAR examples from my own experience (council chairperson, Code Quest, the System Fetch team project and the Reddit hackathon), practise them out loud, and do at least two mock interviews." },
+
+  { id: "brian-flynn", date: "2026-12-09", kind: "Industry speaker",
+    title: "Smart investing runs on software",
+    speaker: "Brian Flynn, founder of Shannonside Capital and former UL student",
+    excerpt: "A UL graduate who founded an investment firm and still leads its development team, on smart investing and the part software plays in it.",
+    photos: [
+      { src: "evidence/brian-flynn-talk.webp", alt: "Brian Flynn presenting to a classroom of ISE students, with slides reading Shannonside Capital ISE guest talk by Brian Flynn, founder, head of investment research, dev team lead", caption: "Shannonside Capital guest talk" },
+    ],
+    takeaways: [
+      "Smart investing is about research and discipline, not guesswork.",
+      "Software sits at the centre of modern investment work: data, research tools and automation.",
+      "Founders with technical skills can lead both the business and the engineering behind it.",
+      "A UL degree can lead well beyond a typical software job.",
+    ],
+    body: [
+      "Brian studied at UL, so like Eoin's talk this was a look at where the same path can lead. He founded Shannonside Capital and is its head of investment research and its dev team lead at the same time.",
+      "He spoke about making smart investments, and how much of that now depends on software. Collecting data, researching companies and testing ideas all run on tools that someone has to build and maintain.",
+      "It showed me a different side of the industry. Finance is often treated as a separate world from software engineering, but in his firm the two are tightly linked, and the developers are part of how decisions are made.",
+    ],
+    surprised: "That one person could hold both roles, leading the investment research and the development team. I'd assumed those would be separate jobs held by very different people.",
+    challenged: "I'd thought of fintech mainly as banks and payment apps. Brian's talk showed that software is just as important in investment research, which widens the kinds of companies I could work for.",
+    next: "Add fintech and investment firms to my residency research, and keep building the business side of my skills alongside the technical side, as I'm already doing with Ampel." },
 ];
 
 /* =========================================================
