@@ -382,6 +382,12 @@ function openProject(id) {
   if (!p) return;
   $("#project-drawer .drawer-body").innerHTML = `
     <div class="hero-img" style="--thumb:${p.thumb}">${p.logo ? `<img class="logo" src="${p.logo}" alt="${p.title} logo" />` : ""}</div>
+    ${projectHTML(p)}`;
+  $("#project-drawer").showModal();
+  $("#project-drawer").scrollTop = 0;
+}
+function projectHTML(p) {
+  return `
     <p class="mono" style="color:var(--muted)">${p.label}</p>
     <h2>${p.title}</h2>
     <p>${p.blurb}</p>
@@ -390,8 +396,6 @@ function openProject(id) {
     ${p.links ? `<div class="hero-cta" style="margin-top:28px">${p.links.map((l, i) =>
       `<a class="btn ${i ? "ghost" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>` : ""}
     ${p.learned ? `<h4 class="drawer-h">What it taught me</h4><p>${p.learned}</p>` : ""}`;
-  $("#project-drawer").showModal();
-  $("#project-drawer").scrollTop = 0;
 }
 
 
@@ -484,7 +488,12 @@ document.addEventListener("click", e => {
 function openPost(id) {
   const p = POSTS.find(x => x.id === id);
   if (!p) return;
-  $("#project-drawer .drawer-body").innerHTML = `
+  $("#project-drawer .drawer-body").innerHTML = postHTML(p);
+  $("#project-drawer").showModal();
+  $("#project-drawer").scrollTop = 0;
+}
+function postHTML(p) {
+  return `
     <article class="post-full">
       <div class="post-meta mono"><span class="post-kind">${p.kind}</span><span>${fmtDate(p.date)}</span><span>${readMins(p)} min read</span></div>
       <h2>${p.title}</h2>
@@ -497,9 +506,14 @@ function openPost(id) {
       ${p.challenged ? `<h4>A lesson that challenged my thinking</h4><p>${p.challenged}</p>` : ""}
       <div class="next"><h4 style="margin-top:0">How this may influence my career decisions</h4><p>${p.next}</p></div>
     </article>`;
-  $("#project-drawer").showModal();
-  $("#project-drawer").scrollTop = 0;
 }
+
+/* PDF / print copy: the full talk reflections and project write-ups only open in
+   pop-ups on screen, so they are also written into the page, shown only in print. */
+$("#posts").insertAdjacentHTML("afterend",
+  `<div class="print-only print-posts">${POSTS.map(postHTML).join("")}</div>`);
+$("#games-grid").insertAdjacentHTML("afterend",
+  `<div class="print-only print-projects"><h3 class="sub-head">Projects and games</h3>${PROJECTS.map(p => `<article class="print-project">${projectHTML(p)}</article>`).join("")}</div>`);
 
 /* Close any dialog via [data-close] or backdrop click */
 $$("dialog").forEach(d => {
