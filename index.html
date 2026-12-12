@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <!-- ?v= forces browsers to fetch fresh files. Bump it (both here and on script.js below) whenever you change style.css or script.js. -->
-  <link rel="stylesheet" href="style.css?v=18" />
+  <link rel="stylesheet" href="style.css?v=19" />
   <link rel="stylesheet" href="desk.css?v=22" />
 </head>
 <body>
@@ -72,9 +72,9 @@
     <!-- 00 — HERO -->
     <section id="home" class="hero">
       <p class="eyebrow mono">// hello, world — currently <span id="clock">--:--</span> local</p>
-      <h1 class="hero-title">
+      <h1 class="hero-title" aria-label="I build games, learning tools, dev tools and web apps that feel alive.">
         <span class="line"><span class="scramble" data-text="I build">I build</span></span>
-        <span class="line"><span class="rotator" aria-live="polite">games</span></span>
+        <span class="line"><span class="rotator" aria-hidden="true">games</span></span>
         <span class="line"><span class="scramble" data-text="that feel alive.">that feel alive.</span></span>
       </h1>
       <p class="hero-sub">Jamie Ruane — student developer at the University of Limerick. I build browser games, learning platforms and tools that make developers' days easier.</p>
@@ -739,7 +739,7 @@
 
   <div class="toast mono" id="toast" role="status"></div>
 
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
   <script src="desk.js?v=26"></script>
 </body>
 </html>

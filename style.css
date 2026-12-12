@@ -647,3 +647,59 @@ section[tabindex="-1"]:focus { outline: none; }
 .read-more:hover { text-decoration: underline; text-underline-offset: 4px; }
 .more-btn { margin-top: 24px; }
 @media print { .read-more, .more-btn { display: none; } }
+
+/* =========================================================
+   PRINT / PDF ARCHIVE COPY
+   Everything shows (no scroll animations, no collapsed text), the full
+   talk reflections and project write-ups appear in place of the cards,
+   and interactive extras are left out.
+   ========================================================= */
+.print-only { display: none; }
+@media print {
+  :root, :root[data-theme="light"] {
+    --bg: #fff; --bg-2: #f4f4f1; --fg: #111; --muted: #4a4a50; --line: #cfcfc8;
+    --accent-text: #456b00; color-scheme: light;
+  }
+  @page { margin: 14mm 12mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #fff; color: #111; font-size: 11pt; }
+  .skip-link, #field, .cursor, .topbar, .progress, .section-index, .toast, .hint, .desk-nudge, dialog,
+  #open-terminal, #lab, .filters, #posts, #project-grid, #games-grid, .footer { display: none !important; }
+  .print-only { display: block; }
+  section { min-height: 0; padding: 0 0 18pt; max-width: none; }
+  .hero { padding-top: 0; }
+  .hero-title { font-size: 34pt; line-height: 1.05; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .section-head { break-after: avoid; }
+  .reflect-card, .value-card, figure, .resources li, .pdp-step, .takeaways, .next { break-inside: avoid; }
+  dt { break-after: avoid; }
+  h2, h3, h4, .post-meta { break-after: avoid; }
+  .post-full, .print-project { margin: 0 0 16pt; padding: 0 0 12pt; border-bottom: 1px solid var(--line); }
+  /* compact layout: two-column card grids, modest headings and photos */
+  .reflect-grid, .values-grid, .beyond .reflect-grid, .resources { grid-template-columns: 1fr 1fr !important; gap: 10pt !important; }
+  .about-grid { grid-template-columns: 140pt 1fr !important; gap: 16pt !important; align-items: start; }
+  .portrait { max-width: 140pt; }
+  .section-head h2 { font-size: 22pt; }
+  .reflect-card, .value-card, .pdp-step, .resources li { padding: 10pt !important; font-size: 10pt; }
+  .evidence img, .post-photo img { height: 150pt !important; width: 100%; aspect-ratio: auto !important; object-fit: cover; transform: none !important; }
+  .post-photo img[src*="notes"], .evidence.screenshot img { height: auto !important; max-height: 170pt; object-fit: contain; }
+  .post-full figure { display: inline-block; width: 48%; margin: 0 1% 8pt 0; }
+  .code, pre { font-size: 8pt; }
+  .about-grid > :nth-child(n+3) { grid-column: 1 / -1; }
+  .rotator { opacity: 1 !important; transform: none !important; filter: none !important; }
+  /* the headline may be mid-scramble when printing: print its real text instead */
+  .scramble { font-size: 0 !important; }
+  .scramble::after { content: attr(data-text); font-size: 34pt; }
+  .post-full h2, .print-project h2 { font-size: 15pt; margin: 4pt 0; }
+  #developed .sub-head-row { display: none !important; }
+  p, li, dd, .activity-lead, .excerpt, .section-note { font-size: 10pt !important; line-height: 1.45 !important; }
+  .about-text .big { font-size: 13pt !important; }
+  dt, .value-num, .pdp-when, .post-meta { font-size: 7.5pt !important; }
+  h4 { font-size: 12pt; margin: 6pt 0 3pt; }
+  .reflect-card, .value-card { gap: 4pt !important; }
+  .print-project .hero-cta, .print-project .drawer-tags { margin-top: 6pt; }
+  /* show where external links go, since a PDF reader can't hover */
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")"; font-family: var(--mono); font-size: 8pt; color: var(--muted); word-break: break-all;
+  }
+}
