@@ -38,15 +38,12 @@ const PROJECTS = [
     tags: ["Node.js", "Firebase", "Firestore", "sql.js"],
     thumb: "linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)",
     body: "C, Python, C++, C#, JavaScript, Java, Go, Rust and SQL under one account. Each course has a lesson path, quizzes, a practice deck built from your own mistakes, bookmarks, a glossary and a playground that runs real code. XP, streaks, achievements and a leaderboard are shared across languages, and every exercise is automatically verified against the real compiler or interpreter. It grew out of separate C Quest, Python Quest and C++/C# Quest sites." },
-  { id: "standup", title: "standup-scribe", type: "tool", label: "npm package",
-    blurb: "Write your daily stand-up from your git history in one command.",
-    tags: ["Node.js", "CLI", "LLMs", "Zero dependencies"],
-    thumb: "linear-gradient(135deg,#11998e,#38ef7d)",
-    body: "`standup` reads what you committed since your last working day, across every branch and every repo you point it at, and turns it into a short Yesterday / Today / Blockers update. It works with free AI providers (Ollama, Groq or Gemini) or with no AI at all, outputs Slack-ready formatting, and has zero dependencies.",
-    links: [
-      { label: "npm ↗", url: "https://www.npmjs.com/package/standup-scribe" },
-      { label: "Source ↗", url: "https://github.com/JamieRuane/standup-scribe" },
-    ] },
+  { id: "systemfetch", title: "System Fetch", type: "tool", label: "Team project · Java",
+    blurb: "A Java tool that reports a Linux machine's hardware straight from the system.",
+    tags: ["Java", "Linux", "Team project", "Code review"],
+    thumb: "linear-gradient(135deg,#141e30,#243b55,#4ca1af)",
+    body: "Built as a team in ISE. System Fetch reads Linux system interfaces to report the machine's CPU, memory, PCI devices and USB devices.",
+    learned: "A shared codebase needs different skills from solo coding. Small pull requests and honest code review kept us from breaking each other's work, and I now use branches and pull requests on my solo projects too. Next time I want to take on more of the planning and task-splitting." },
 ];
 
 const ROTATING_WORDS = ["games", "learning tools", "dev tools", "web apps"];
@@ -392,16 +389,11 @@ function openProject(id) {
     <div class="tags drawer-tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
     ${p.links ? `<div class="hero-cta" style="margin-top:28px">${p.links.map((l, i) =>
       `<a class="btn ${i ? "ghost" : ""}" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>` : ""}
-    <h4 class="drawer-h">What it taught me</h4>
-    ${p.learned ? `<p>${p.learned}</p>` : todo("What did building this teach you, technically and professionally? What would you do differently next time? Add it as a <code>learned</code> field on this project in script.js.")}`;
+    ${p.learned ? `<h4 class="drawer-h">What it taught me</h4><p>${p.learned}</p>` : ""}`;
   $("#project-drawer").showModal();
   $("#project-drawer").scrollTop = 0;
 }
 
-// Placeholder block for sections still to be written (styled by .todo in style.css)
-function todo(text) {
-  return `<div class="todo"><span class="todo-tag mono">to fill in</span><p>${text}</p></div>`;
-}
 
 /* =========================================================
    4b. WHAT I LEARNED FROM OTHERS — blog cards + full post in the drawer
@@ -501,10 +493,8 @@ function openPost(id) {
       ${(p.photos || []).map(ph => `<figure class="evidence post-photo"><img src="${ph.src}" alt="${ph.alt}" loading="lazy" /><figcaption class="mono">${ph.caption}</figcaption></figure>`).join("")}
       <h4>Key messages</h4>
       <ul class="takeaways">${p.takeaways.map(t => `<li>${t}</li>`).join("")}</ul>
-      <h4>Something that surprised me</h4>
-      ${p.surprised ? `<p>${p.surprised}</p>` : todo("What surprised you in this talk? Add it as the <code>surprised</code> field on this post in script.js.")}
-      <h4>A lesson that challenged my thinking</h4>
-      ${p.challenged ? `<p>${p.challenged}</p>` : todo("Which idea challenged how you saw things before? Add it as the <code>challenged</code> field.")}
+      ${p.surprised ? `<h4>Something that surprised me</h4><p>${p.surprised}</p>` : ""}
+      ${p.challenged ? `<h4>A lesson that challenged my thinking</h4><p>${p.challenged}</p>` : ""}
       <div class="next"><h4 style="margin-top:0">How this may influence my career decisions</h4><p>${p.next}</p></div>
     </article>`;
   $("#project-drawer").showModal();
