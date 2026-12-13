@@ -741,6 +741,15 @@ section[tabindex="-1"]:focus { outline: none; }
   .reflect-card, .value-card { gap: 4pt !important; }
   .print-project .hero-cta, .print-project .drawer-tags { margin-top: 6pt; }
   /* show where external links go, since a PDF reader can't hover */
+  /* site address at the top of the PDF (the live clock line is left out) */
+  .eyebrow { display: none; }
+  .print-only.print-url {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12pt;
+    margin: 0 0 18pt; padding: 0 0 6pt; border-bottom: 1px solid var(--line);
+    font: 10pt var(--mono); color: var(--muted);
+  }
+  .print-url a { color: var(--accent-text); font-weight: 600; font-size: 12pt; text-decoration: none; }
+  .print-url a::after { content: none !important; }
   main a[href^="http"]::after {
     content: " (" attr(href) ")"; font-family: var(--mono); font-size: 8pt; color: var(--muted); word-break: break-all;
   }
