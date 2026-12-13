@@ -7,7 +7,10 @@ const PROJECTS = [
     blurb: "An endless neon-city arcade racer for desktop and mobile.",
     tags: ["TypeScript", "React 19", "Three.js", "Zustand", "Vite"],
     thumb: "linear-gradient(135deg,#1a0533,#ff2e88,#00e5ff)",
-    body: "Weave through traffic, chain near misses and drifts into combos, collect coins and spend them on six distinct cars, upgrades and cosmetics. There are Endless and 90-second Time Trial modes, with touch controls on mobile. Every model, texture, sound effect and music track is generated procedurally at runtime, so the game ships with no external asset files. It's covered by unit tests and a headless gameplay simulation." },
+    body: "Weave through traffic, chain near misses and drifts into combos, collect coins and spend them on six distinct cars, upgrades and cosmetics. There are Endless and 90-second Time Trial modes, with touch controls on mobile. Every model, texture, sound effect and music track is generated procedurally at runtime, so the game ships with no external asset files. It's covered by unit tests and a headless gameplay simulation.",
+    links: [
+      { label: "Play Drift City ↗", url: "https://jamieruane.github.io/Drift-City/" },
+    ] },
   { id: "deadzone", title: "Project: Deadzone", type: "game", label: "Browser game",
     blurb: "A city-set action shooter built from scratch in JavaScript.",
     tags: ["JavaScript", "Canvas / WebGL", "Game AI"],
