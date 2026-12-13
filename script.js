@@ -37,7 +37,10 @@ const PROJECTS = [
     blurb: "Duolingo-style courses that teach nine programming languages by doing.",
     tags: ["Node.js", "Firebase", "Firestore", "sql.js"],
     thumb: "linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)",
-    body: "C, Python, C++, C#, JavaScript, Java, Go, Rust and SQL under one account. Each course has a lesson path, quizzes, a practice deck built from your own mistakes, bookmarks, a glossary and a playground that runs real code. XP, streaks, achievements and a leaderboard are shared across languages, and every exercise is automatically verified against the real compiler or interpreter. It grew out of separate C Quest, Python Quest and C++/C# Quest sites." },
+    body: "C, Python, C++, C#, JavaScript, Java, Go, Rust and SQL under one account. Each course has a lesson path, quizzes, a practice deck built from your own mistakes, bookmarks, a glossary and a playground that runs real code. XP, streaks, achievements and a leaderboard are shared across languages, and every exercise is automatically verified against the real compiler or interpreter. It grew out of separate C Quest, Python Quest and C++/C# Quest sites.",
+    links: [
+      { label: "Try Code Quest ↗", url: "https://jamieruane.github.io/C-Quest-Site/" },
+    ] },
   { id: "systemfetch", title: "System Fetch", type: "tool", label: "Team project · Java",
     blurb: "A Java tool that reports a Linux machine's hardware straight from the system.",
     tags: ["Java", "Linux", "Team project", "Code review"],
