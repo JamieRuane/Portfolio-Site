@@ -122,6 +122,7 @@ const POSTS = [
     photos: [
       { src: "evidence/msc-west-panel.jpg", alt: "Four panellists seated on a stage branded Lean Productivity and Continuous Improvement, with an audience in front", caption: "Panel: Beyond Cost-Cutting, Building a Culture of Continuous Improvement" },
       { src: "evidence/msc-west-ai-stage.jpg", alt: "A speaker presenting on the Digital Transformation and AI stage, seen past the AV desk", caption: "The Digital Transformation & AI stage" },
+      { src: "evidence/msc-west-badge.jpg", alt: "Jamie holding a delegate badge for the Manufacturing and Supply Chain West conference", caption: "Delegate at MSC West, UL Sport Arena · 25 November 2026" },
     ],
     takeaways: [
       "AI and automation in manufacturing are practical now: the focus is on solving specific problems on the floor, not on hype.",
